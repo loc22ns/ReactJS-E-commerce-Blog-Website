@@ -1,24 +1,33 @@
 import logo from './logo.svg';
 import './App.css';
+import Header from './layout/Header';
+import Footer from './layout/Footer';
+import Menuleft from './layout/Menuleft';
+import { useLocation } from 'react-router-dom';
+import MenuAccount from './layout/MenuAccount';
 
-function App() {
+function App(props) {
+  let params1 = useLocation();
+
+  // log ra thi thay tham so caanf lays
+  // console.log(params1);
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <Header />
+
+      <section>
+        <div className='container'>
+          <div className='row'>
+            {params1['pathname'].includes("account")? <MenuAccount/> : <Menuleft/>}
+            {props.children}
+            
+          </div>
+        </div>
+      </section>
+
+
+      <Footer />
+    </>
   );
 }
 
